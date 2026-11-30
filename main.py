@@ -13,9 +13,12 @@ LINE = (
 )
 
 # The gate the sealed scorer enforces: /output/entry.txt must be UTF-8
-# text of 1 to 120 characters, not only white space. Fail loudly here
-# rather than shipping a file the judge never sees.
+# text of 1 to 120 characters, not only white space — and the task asks
+# for ONE line, so a newline inside the line would break the entry even
+# if the character count passed. Fail loudly here rather than shipping
+# a file the judge never sees.
 assert 1 <= len(LINE) <= 120 and LINE.strip(), "entry line violates the gate"
+assert "\n" not in LINE and "\r" not in LINE, "entry line must be a single line"
 
 
 def main() -> None:
